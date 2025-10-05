@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anushka’s Grievance Portal 💌</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #ffe6f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 350px;
+    text-align: center;
+  }
+
+  h1 {
+    color: #ff4081;
+  }
+
+  input, textarea, select, button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+  }
+
+  button {
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background-color: #e0356f;
+  }
+
+  .emoji-option {
+    font-size: 1.5em;
+  }
+
+  #thankyou h2 {
+    color: #ff4081;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="signup">
+  <h1>Sign Up 💖</h1>
+  <input type="text" id="signup-username" placeholder="Username" required />
+  <input type="password" id="signup-password" placeholder="Password" required />
+  <button onclick="signup()">Sign Up</button>
+  <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+</div>
+
+<div class="container" id="login" style="display:none;">
+  <h1>Login 💌</h1>
+  <input type="text" id="login-username" placeholder="Username" required />
+  <input type="password" id="login-password" placeholder="Password" required />
+  <button onclick="login()">Login</button>
+  <p>Don’t have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+</div>
+
+<div class="container" id="home" style="display:none;">
+  <h1>Welcome, Anushka 🌸</h1>
+  <p>Feeling something? Let Aamir know.</p>
+  <button onclick="showComplaint()">Enter Grievance</button>
+</div>
+
+<div class="container" id="complaint" style="display:none;">
+  <h1>Your Grievance 💬</h1>
+  <input type="text" id="title" placeholder="Title" required />
+  <textarea id="details" placeholder="What’s bothering you?" rows="4"></textarea>
+  <label for="mood">Mood:</label><br>
+  <select id="mood">
+    <option class="emoji-option">😊 Happy</option>
+    <option class="emoji-option">😢 Sad</option>
+    <option class="emoji-option">😡 Angry</option>
+    <option class="emoji-option">😔 Upset</option>
+    <option class="emoji-option">🤔 Confused</option>
+    <option class="emoji-option">😴 Tired</option>
+  </select><br>
+  <button onclick="submitComplaint()">Send 💌</button>
+</div>
+
+<div class="container" id="thankyou" style="display:none;">
+  <h2>Thank you, Anushka! 💕</h2>
+  <p>Your feelings have been sent to Aamir.<br>
+  He will get back to you very soon (he will think about it 😉).</p>
+  <button onclick="showComplaint()">Submit Another</button>
+</div>
+
+<script>
+  function showSignup() {
+    document.getElementById('signup').style.display = 'block';
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('complaint').style.display = 'none';
+    document.getElementById('thankyou').style.display = 'none';
+  }
+
+  function showLogin() {
+    document.getElementById('signup').style.display = 'none';
+    document.getElementById('login').style.display = 'block';
+  }
+
+  function showHome() {
+    document.getElementById('signup').style.display = 'none';
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('home').style.display = 'block';
+  }
+
+  function showComplaint() {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('complaint').style.display = 'block';
+    document.getElementById('thankyou').style.display = 'none';
+  }
+
+  function signup() {
+    const username = document.getElementById('signup-username').value;
+    const password = document.getElementById('signup-password').value;
+
+    if (username && password) {
+      localStorage.setItem('username', username);
+      localStorage.setItem('password', password);
+      alert('Signup successful! Please login.');
+      showLogin();
+    } else {
+      alert('Please fill all fields.');
+    }
+  }
+
+  function login() {
+    const username = document.getElementById('login-username').value;
+    const password = document.getElementById('login-password').value;
+
+    const storedUser = localStorage.getItem('username');
+    const storedPass = localStorage.getItem('password');
+
+    if (username === storedUser && password === storedPass) {
+      showHome();
+    } else {
+      alert('Invalid credentials. Try again!');
+    }
+  }
+
+  function submitComplaint() {
+    const title = document.getElementById('title').value;
+    const details = document.getElementById('details').value;
+    const mood = document.getElementById('mood').value;
+
+    if (!title || !details) {
+      alert('Please fill out the title and what’s bothering you.');
+      return;
+    }
+
+    console.log('Complaint submitted:', { title, details, mood });
+    document.getElementById('complaint').style.display = 'none';
+    document.getElementById('thankyou').style.display = 'block';
+
+    // Optionally clear form
+    document.getElementById('title').value = '';
+    document.getElementById('details').value = '';
+    document.getElementById('mood').value = '😊 Happy';
+  }
+</script>
+</body>
+</html>
